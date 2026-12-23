@@ -47,7 +47,7 @@ proxies:
   password: freeuser1
   tls: true
   sni: nl228.freeconnect.link
-- name: '[159.1ms +/-2ms] 🔸42@oneclickvpnkeys'
+- name: '[159.1ms +/-2ms] 🔸32@oneclickvpnkeys'
   type: http
   server: fr007.freeconnect.link
   port: 9251
@@ -55,7 +55,7 @@ proxies:
   password: freeuser1
   tls: true
   sni: fr007.freeconnect.link
-- name: '[158.3ms +/-4ms] 🔸71@oneclickvpnkeys'
+- name: '[158.3ms +/-4ms] 🔸31@oneclickvpnkeys'
   type: http
   server: fr012.freeconnect.link
   port: 9251
@@ -74,8 +74,8 @@ proxy-groups:
   - '[187.6ms +/-2ms] ss-45.86.229.170'
   - '[102.7ms +/-8ms] 🔸39@oneclickvpnkeys'
   - '[144.3ms +/-2ms] 🔸39@oneclickvpnkeys'
-  - '[159.1ms +/-2ms] 🔸42@oneclickvpnkeys'
-  - '[158.3ms +/-4ms] 🔸71@oneclickvpnkeys'
+  - '[159.1ms +/-2ms] 🔸32@oneclickvpnkeys'
+  - '[158.3ms +/-4ms] 🔸31@oneclickvpnkeys'
   - DIRECT
 rules:
 - MATCH,🚀 节点选择

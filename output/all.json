@@ -66,7 +66,7 @@
       "sni": "nl228.freeconnect.link"
     },
     {
-      "name": "[159.1ms +/-2ms] 🔸42@oneclickvpnkeys",
+      "name": "[159.1ms +/-2ms] 🔸32@oneclickvpnkeys",
       "type": "http",
       "server": "fr007.freeconnect.link",
       "port": 9251,
@@ -76,7 +76,7 @@
       "sni": "fr007.freeconnect.link"
     },
     {
-      "name": "[158.3ms +/-4ms] 🔸71@oneclickvpnkeys",
+      "name": "[158.3ms +/-4ms] 🔸31@oneclickvpnkeys",
       "type": "http",
       "server": "fr012.freeconnect.link",
       "port": 9251,
