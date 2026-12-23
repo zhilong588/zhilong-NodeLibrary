@@ -4,6 +4,7 @@ on:
     paths:
       - ".github/workflows/lifecycle.yml"
       - "scripts/lifecycle.py"
+      - "scripts/build.py"
   schedule:
     - cron: '17 */6 * * *'
     - cron: '0 22,10 * * *'
