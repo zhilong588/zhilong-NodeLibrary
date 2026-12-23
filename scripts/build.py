@@ -194,7 +194,7 @@ def main():
   f"节点配置总数: {len(proxies)}",
   f"标准分享 URI 数: {len(links)}",
   f"Karing 原始分享链接数: {len(karing)}",
-  f"其中 Karing ulink 数: {sum(1 for x in karing if x.startswith(\"ulink://\"))}",
+  f"其中 Karing ulink 数: {sum(1 for x in karing if x.startswith('ulink://'))}",
   "",
   "订阅文件用途:",
   "- all.yaml: Clash/Mihomo YAML 配置。",
@@ -204,6 +204,6 @@ def main():
   "- karing/all.txt: Karing sn:// 与 ulink:// 原始分享链接。",
   "- karing/ulinks.txt: Karing ulink:// 原始分享链接。",
  ]
- OUT.joinpath("subscription-status.txt").write_text("\\n".join(status)+"\\n",encoding="utf-8")
+ OUT.joinpath("subscription-status.txt").write_text("\n".join(status)+"\n",encoding="utf-8")
  print(f"YAML proxies={len(proxies)} URI links={len(links)} Karing shares={len(karing)} unknown={len(unknown)}")
 if __name__=="__main__": main()
