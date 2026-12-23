@@ -237,5 +237,5 @@ def main():
   "- karing/original.txt: 原始 Karing 分享输入备份，不做改写。",
  ]
  OUT.joinpath("subscription-status.txt").write_text("\n".join(status)+"\n",encoding="utf-8")
- print(f"YAML proxies={len(proxies)} URI links={len(links)} Karing shares={len(karing)} unknown={len(unknown)}")
+ print(f"YAML proxies={len(proxies)} URI links={len(links)} Karing shares={len(karing_links)} unknown={len(unknown)}")
 if __name__=="__main__": main()
