@@ -1,0 +1,39 @@
+name: Build subscriptions
+on:
+  push:
+    paths:
+      - "database/original/my-nodes.txt"
+      - "scripts/build.py"
+      - "requirements.txt"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: subscription-build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Compile and test
+        run: |
+          python -m compileall -q scripts tests
+          python -m unittest discover -s tests -v
+      - name: Build subscriptions
+        run: python scripts/build.py
+      - name: Commit generated outputs
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: rebuild subscription outputs"
+          git push
