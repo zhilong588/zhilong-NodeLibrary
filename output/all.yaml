@@ -1,0 +1,81 @@
+proxies:
+- name: '[246.3ms +/-34ms] vless-2135999792'
+  type: vless
+  server: aisplay.ais.co.th
+  port: 80
+  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
+  network: ws
+  ws-opts:
+    path: /put
+- name: '[176.2ms +/-3ms] [openproxylist.com]'
+  type: ss
+  server: 202.50.253.135
+  port: 2999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[151.6ms +/-8ms] ss-213.109.147.121'
+  type: ss
+  server: 213.109.147.121
+  port: 21853
+  cipher: chacha20-ietf-poly1305
+  password: bAXUAxdMDugtgSGpm2JAzD
+- name: '[168.7ms +/-0ms] ss-91.219.23.181'
+  type: ss
+  server: 91.219.23.181
+  port: 34011
+  cipher: chacha20-ietf-poly1305
+  password: DADe5wu9773K2MRAFuJ61C
+- name: '[187.6ms +/-2ms] ss-45.86.229.170'
+  type: ss
+  server: 45.86.229.170
+  port: 56019
+  cipher: chacha20-ietf-poly1305
+  password: ObtKsL3n3IqPZqXC1G8FmR
+- name: '[102.7ms +/-8ms] 🔸39@oneclickvpnkeys'
+  type: http
+  server: nl228.freeconnect.link
+  port: 9251
+  username: freeuser1
+  password: freeuser1
+  tls: true
+  sni: nl228.freeconnect.link
+- name: '[144.3ms +/-2ms] 🔸39@oneclickvpnkeys'
+  type: http
+  server: nl228.freeconnect.link
+  port: 9251
+  username: freeuser1
+  password: freeuser1
+  tls: true
+  sni: nl228.freeconnect.link
+- name: '[159.1ms +/-2ms] 🔸42@oneclickvpnkeys'
+  type: http
+  server: fr007.freeconnect.link
+  port: 9251
+  username: freeuser1
+  password: freeuser1
+  tls: true
+  sni: fr007.freeconnect.link
+- name: '[158.3ms +/-4ms] 🔸71@oneclickvpnkeys'
+  type: http
+  server: fr012.freeconnect.link
+  port: 9251
+  username: freeuser1
+  password: freeuser1
+  tls: true
+  sni: fr012.freeconnect.link
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - '[246.3ms +/-34ms] vless-2135999792'
+  - '[176.2ms +/-3ms] [openproxylist.com]'
+  - '[151.6ms +/-8ms] ss-213.109.147.121'
+  - '[168.7ms +/-0ms] ss-91.219.23.181'
+  - '[187.6ms +/-2ms] ss-45.86.229.170'
+  - '[102.7ms +/-8ms] 🔸39@oneclickvpnkeys'
+  - '[144.3ms +/-2ms] 🔸39@oneclickvpnkeys'
+  - '[159.1ms +/-2ms] 🔸42@oneclickvpnkeys'
+  - '[158.3ms +/-4ms] 🔸71@oneclickvpnkeys'
+  - DIRECT
+rules:
+- MATCH,🚀 节点选择
