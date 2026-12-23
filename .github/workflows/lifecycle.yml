@@ -1,0 +1,88 @@
+name: Sync and maintain node library
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+    - cron: '0 22,10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: node-library-lifecycle
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: zhangruomei9521/ruomeinode
+          ref: main
+          path: _ruomeinode
+          persist-credentials: false
+      - name: Check whether upstream produced a new result
+        id: feed
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          try:
+              stats = json.loads(Path("_ruomeinode/output/stats.json").read_text(encoding="utf-8"))
+              active_path = Path("database/active/current.json")
+              active = json.loads(active_path.read_text(encoding="utf-8")) if active_path.exists() else {}
+              stamp = str(stats["timestamp"])
+              previous = str(active.get("source_updated_at_utc") or "")
+              changed = bool(stamp and stamp > previous)
+          except Exception as exc:
+              print(f"Cannot safely compare upstream state; run full validation: {type(exc).__name__}")
+              changed = True
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"changed={'true' if changed else 'false'}\n")
+          print("New upstream snapshot detected." if changed else "No new upstream snapshot; skipping archive/retest.")
+          PY
+      - uses: actions/setup-python@v5
+        if: steps.feed.outputs.changed == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: _ruomeinode/requirements.txt
+      - name: Install pinned dependencies
+        if: steps.feed.outputs.changed == 'true'
+        run: pip install --require-hashes --only-binary=":all:" -r _ruomeinode/requirements.txt
+      - name: Download sing-box (pinned + SHA256)
+        if: steps.feed.outputs.changed == 'true'
+        env:
+          VERSION: v1.14.9
+          EXPECTED_SHA256: 24cadd90f6907ea0c5786a7dd61a3bfc1aa6b6fd0c4455fcf8737b57f6018f33
+        run: |
+          set -euo pipefail
+          VER_NUM="$(printf '%s' "$VERSION" | sed 's/^v//')"
+          curl --proto '=https' --tlsv1.2 -fsSL -L -o sb.tar.gz \
+            "https://github.com/SagerNet/sing-box/releases/download/$VERSION/sing-box-$VER_NUM-linux-amd64.tar.gz"
+          echo "$EXPECTED_SHA256  sb.tar.gz" | sha256sum -c -
+          tar -xzf sb.tar.gz
+          mv "sing-box-$VER_NUM-linux-amd64/sing-box" ./sing-box
+          chmod +x ./sing-box
+          ./sing-box version | head -1
+      - name: Test archive safety rules
+        if: steps.feed.outputs.changed == 'true'
+        run: python -m unittest discover -s tests -v
+      - name: Validate, archive and retest
+        if: steps.feed.outputs.changed == 'true'
+        run: python scripts/lifecycle.py --ruomeinode-dir _ruomeinode --singbox ./sing-box --concurrency 20
+      - name: Rebuild all subscription formats
+        if: steps.feed.outputs.changed == 'true'
+        run: python scripts/build.py
+      - name: Commit archive, active snapshot and outputs
+        if: steps.feed.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add database/archive/ database/active/current.json output/
+          if git diff --cached --quiet; then
+            echo "Node library is already up to date."
+            exit 0
+          fi
+          git commit -m "chore: sync verified nodes and maintain archive"
+          git push
