@@ -3,7 +3,7 @@
 from __future__ import annotations
 import base64, hashlib, json, re, zlib
 from pathlib import Path
-from urllib.parse import urlsplit, parse_qs, unquote
+from urllib.parse import urlsplit, parse_qs, unquote, quote
 import yaml
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -105,46 +105,70 @@ def singbox_to_clash(o):
  if tr.get("type")=="grpc": x["network"]="grpc"; x["grpc-opts"]={"grpc-service-name":tr.get("service_name","")}
  return x
 
-def decode_karing(line):
+def decode_karing_outbounds(line):
+ """Decode Karing sn://config and ulink://install shares to raw sing-box outbounds."""
  try:
   if line.startswith("sn://config?"):
-   packed=base64.urlsafe_b64decode(line.split("?",1)[1]+"="*(-len(line.split("?",1)[1])%4))
-   raw=zlib.decompress(packed).decode("utf-8","ignore")
-   decoder=json.JSONDecoder(); objs=[]
-   for i,c in enumerate(raw):
-    if c=="{":
+   payload=line.split("?",1)[1].split("#",1)[0]
+   packed=base64.urlsafe_b64decode(payload+"="*(-len(payload)%4))
+   try: raw=zlib.decompress(packed).decode("utf-8-sig","ignore")
+   except zlib.error: raw=zlib.decompress(packed,-zlib.MAX_WBITS).decode("utf-8-sig","ignore")
+   decoder=json.JSONDecoder(); objs=[]; i=0
+   while i<len(raw):
+    if raw[i]=="{":
      try:
-      obj,_=decoder.raw_decode(raw[i:])
-      if isinstance(obj,dict) and obj.get("type") and obj.get("server"): objs.append(obj)
+      obj,end=decoder.raw_decode(raw[i:])
+      if isinstance(obj,dict) and obj.get("type") and obj.get("server") and obj.get("server_port"):
+       objs.append(obj); i+=end; continue
      except Exception: pass
-   return [p for p in (singbox_to_clash(o) for o in objs) if p],True
+    i+=1
+   return objs,bool(objs)
   if line.startswith("ulink://install/"):
    q=parse_qs(urlsplit(line).query); payload=q.get("content",[""])[0]
    if not payload: return [],False
    data=json.loads(base64.urlsafe_b64decode(payload+"="*(-len(payload)%4)).decode("utf-8-sig"))
    objs=data if isinstance(data,list) else data.get("outbounds",[data]) if isinstance(data,dict) else []
-   return [p for p in (singbox_to_clash(o) for o in objs) if p],True
+   objs=[o for o in objs if isinstance(o,dict) and o.get("type") and o.get("server") and o.get("server_port")]
+   return objs,bool(objs)
  except Exception: return [],False
  return [],False
 
+def decode_karing(line):
+ objs,ok=decode_karing_outbounds(line)
+ return [p for p in (singbox_to_clash(o) for o in objs) if p],ok
+
+def make_karing_ulink(outbound):
+ """Create a one-node Karing ULink share from a sing-box outbound."""
+ if not isinstance(outbound,dict) or not outbound.get("type") or not outbound.get("server") or not outbound.get("server_port"):
+  return ""
+ payload=base64.b64encode(json.dumps([outbound],ensure_ascii=False,separators=(",",":")).encode("utf-8")).decode("ascii")
+ tag=str(outbound.get("tag") or outbound.get("server") or "node")
+ return "ulink://install/?content="+quote(payload,safe="")+"&format=json#"+quote(tag,safe="")
+
 def main():
  OUT.mkdir(parents=True,exist_ok=True); (OUT/"karing").mkdir(parents=True,exist_ok=True)
- links=[]; proxies=[]; unknown=[]; seen=set(); karing=[]
+ links=[]; proxies=[]; unknown=[]; seen=set(); karing_original=[]; karing_links=[]; karing_uris=[]
  raw=INPUT_FILE.read_text(encoding="utf-8-sig") if INPUT_FILE.exists() else ""
  text=decode_text(raw)
  for line in text.splitlines():
   line=line.strip()
   if not line: continue
   if line.startswith(("sn://config?","ulink://install/")):
-   if line not in karing: karing.append(line)
-   parsed,ok=decode_karing(line)
+   if line not in karing_original: karing_original.append(line)
+   objects,ok=decode_karing_outbounds(line)
    if not ok: unknown.append("Karing share could not be decoded")
+   for obj in objects:
+    share=make_karing_ulink(obj)
+    if share and share not in karing_links: karing_links.append(share)
+   parsed=[p for p in (singbox_to_clash(o) for o in objects) if p]
    for p in parsed:
     key=hashlib.sha256(json.dumps(p,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     if key not in seen: seen.add(key); proxies.append(p)
   for uri in URI_RE.findall(line):
    uri=uri.rstrip("),;]")
    if uri not in links: links.append(uri)
+   if uri not in karing_links: karing_links.append(uri)
+   if uri not in karing_uris: karing_uris.append(uri)
    try:
     p=uri_to_proxy(uri)
     if p:
@@ -175,7 +199,11 @@ def main():
     key=hashlib.sha256(json.dumps(p,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     if key not in seen: seen.add(key); proxies.append(p); automatic_proxy_count+=1
    for u in a.get("uris",[]):
-    if isinstance(u,str) and URI_RE.fullmatch(u.strip()) and u.strip() not in links: links.append(u.strip()); automatic_uri_count+=1
+    if isinstance(u,str) and URI_RE.fullmatch(u.strip()):
+     value=u.strip()
+     if value not in links: links.append(value); automatic_uri_count+=1
+     if value not in karing_links: karing_links.append(value)
+     if value not in karing_uris: karing_uris.append(value)
   except Exception as e: unknown.append("Active snapshot ignored: "+type(e).__name__)
  OUT.joinpath("all.txt").write_text("\n".join(links)+("\n" if links else ""),encoding="utf-8")
  b64=base64.b64encode("\n".join(links).encode()).decode()
@@ -186,23 +214,27 @@ def main():
  config["rules"]=["MATCH,🚀 节点选择"] if names else []
  OUT.joinpath("all.yaml").write_text(yaml.safe_dump(config,allow_unicode=True,sort_keys=False),encoding="utf-8")
  OUT.joinpath("all.json").write_text(json.dumps({"count":len(proxies),"uri_count":len(links),"proxies":proxies,"source_file_count":1 if raw else 0,"automatic_proxy_count":automatic_proxy_count,"automatic_uri_count":automatic_uri_count},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
- OUT.joinpath("karing/all.txt").write_text("\n".join(karing)+("\n" if karing else ""),encoding="utf-8")
- OUT.joinpath("karing/ulinks.txt").write_text("\n".join(x for x in karing if x.startswith("ulink://"))+("\n" if any(x.startswith("ulink://") for x in karing) else ""),encoding="utf-8")
+ OUT.joinpath("karing/all.txt").write_text("\n".join(karing_links)+("\n" if karing_links else ""),encoding="utf-8")
+ OUT.joinpath("karing/ulinks.txt").write_text("\n".join(x for x in karing_links if x.startswith("ulink://"))+("\n" if any(x.startswith("ulink://") for x in karing_links) else ""),encoding="utf-8")
+ OUT.joinpath("karing/uris.txt").write_text("\n".join(karing_uris)+("\n" if karing_uris else ""),encoding="utf-8")
+ OUT.joinpath("karing/original.txt").write_text("\n".join(karing_original)+("\n" if karing_original else ""),encoding="utf-8")
  OUT.joinpath("unknown-index.txt").write_text("\n".join(unknown)+("\n" if unknown else ""),encoding="utf-8")
  # Explain empty URI feeds explicitly; never disguise YAML as a URI/Base64 feed.
  status = [
   f"节点配置总数: {len(proxies)}",
   f"标准分享 URI 数: {len(links)}",
-  f"Karing 原始分享链接数: {len(karing)}",
-  f"其中 Karing ulink 数: {sum(1 for x in karing if x.startswith('ulink://'))}",
+  f"Karing 可导入分享/URI 数: {len(karing_links)}",
+  f"其中生成的 Karing ULink 数: {sum(1 for x in karing_links if x.startswith('ulink://'))}",
   "",
   "订阅文件用途:",
   "- all.yaml: Clash/Mihomo YAML 配置。",
   "- all.json: 结构化节点配置。",
   "- all.txt: 标准分享 URI 列表；没有标准 URI 时为空是正常情况。",
   "- all-base64.txt: 仅对 all.txt 的 URI 列表做 Base64；没有标准 URI 时为空是正常情况。",
-  "- karing/all.txt: Karing sn:// 与 ulink:// 原始分享链接。",
-  "- karing/ulinks.txt: Karing ulink:// 原始分享链接。",
+  "- karing/all.txt: 已规范化的 Karing ULink 与标准 URI，可含手动及自动收录节点。",
+  "- karing/ulinks.txt: 每个识别出的 Sing-box 节点单独生成的 Karing ULink。",
+  "- karing/uris.txt: 标准 URI 分享链接；自动收录节点也会写入。",
+  "- karing/original.txt: 原始 Karing 分享输入备份，不做改写。",
  ]
  OUT.joinpath("subscription-status.txt").write_text("\n".join(status)+"\n",encoding="utf-8")
  print(f"YAML proxies={len(proxies)} URI links={len(links)} Karing shares={len(karing)} unknown={len(unknown)}")
