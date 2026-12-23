@@ -40,6 +40,7 @@
 - `output/karing/all.txt`：Karing 原始链接集合
 - `output/karing/ulinks.txt`：Karing ulink 原始链接
 - `output/unknown-index.txt`：未识别内容提示
+- `output/subscription-status.txt`：本轮解析数量和各订阅文件用途；当标准 URI 数为 0 时，会明确说明 `all.txt` 与 `all-base64.txt` 为空属于正常情况。
 
 ## 订阅地址
 
@@ -51,6 +52,6 @@
 
 ## 更新方式
 
-编辑唯一输入文件并提交后，GitHub Actions 自动重建输出；也可以在 Actions 页面手动运行 Build subscriptions。
+编辑唯一输入文件并提交后，GitHub Actions 自动重建输出；也可以在 Actions 页面手动运行 Build subscriptions。构建后先查看 `output/subscription-status.txt`，确认节点总数、标准 URI 数和 Karing 原始分享链接数。若标准 URI 数为 0，URI TXT/Base64 为空并不代表 Karing 节点丢失；Karing 客户端请使用 `output/karing/all.txt`。
 
 > 仓库为 Public，节点订阅文件可被任何拿到链接的人读取；节点 URI 可能包含服务器地址、UUID、密码等信息。请只放入你确认可以公开分享的节点。
