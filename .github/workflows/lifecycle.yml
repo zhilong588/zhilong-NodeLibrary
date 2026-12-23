@@ -1,5 +1,9 @@
 name: Sync and maintain node library
 on:
+  push:
+    paths:
+      - ".github/workflows/lifecycle.yml"
+      - "scripts/lifecycle.py"
   schedule:
     - cron: '17 */6 * * *'
     - cron: '0 22,10 * * *'
