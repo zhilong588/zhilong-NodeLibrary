@@ -189,5 +189,21 @@ def main():
  OUT.joinpath("karing/all.txt").write_text("\n".join(karing)+("\n" if karing else ""),encoding="utf-8")
  OUT.joinpath("karing/ulinks.txt").write_text("\n".join(x for x in karing if x.startswith("ulink://"))+("\n" if any(x.startswith("ulink://") for x in karing) else ""),encoding="utf-8")
  OUT.joinpath("unknown-index.txt").write_text("\n".join(unknown)+("\n" if unknown else ""),encoding="utf-8")
+ # Explain empty URI feeds explicitly; never disguise YAML as a URI/Base64 feed.
+ status = [
+  f"节点配置总数: {len(proxies)}",
+  f"标准分享 URI 数: {len(links)}",
+  f"Karing 原始分享链接数: {len(karing)}",
+  f"其中 Karing ulink 数: {sum(1 for x in karing if x.startswith(\"ulink://\"))}",
+  "",
+  "订阅文件用途:",
+  "- all.yaml: Clash/Mihomo YAML 配置。",
+  "- all.json: 结构化节点配置。",
+  "- all.txt: 标准分享 URI 列表；没有标准 URI 时为空是正常情况。",
+  "- all-base64.txt: 仅对 all.txt 的 URI 列表做 Base64；没有标准 URI 时为空是正常情况。",
+  "- karing/all.txt: Karing sn:// 与 ulink:// 原始分享链接。",
+  "- karing/ulinks.txt: Karing ulink:// 原始分享链接。",
+ ]
+ OUT.joinpath("subscription-status.txt").write_text("\\n".join(status)+"\\n",encoding="utf-8")
  print(f"YAML proxies={len(proxies)} URI links={len(links)} Karing shares={len(karing)} unknown={len(unknown)}")
 if __name__=="__main__": main()
