@@ -1,0 +1,12 @@
+节点配置总数: 11
+标准分享 URI 数: 0
+Karing 原始分享链接数: 11
+其中 Karing ulink 数: 5
+
+订阅文件用途:
+- all.yaml: Clash/Mihomo YAML 配置。
+- all.json: 结构化节点配置。
+- all.txt: 标准分享 URI 列表；没有标准 URI 时为空是正常情况。
+- all-base64.txt: 仅对 all.txt 的 URI 列表做 Base64；没有标准 URI 时为空是正常情况。
+- karing/all.txt: Karing sn:// 与 ulink:// 原始分享链接。
+- karing/ulinks.txt: Karing ulink:// 原始分享链接。

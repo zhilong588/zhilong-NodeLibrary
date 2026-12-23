@@ -1,5 +1,5 @@
 {
-  "count": 9,
+  "count": 11,
   "uri_count": 0,
   "proxies": [
     {
@@ -38,6 +38,14 @@
       "password": "DADe5wu9773K2MRAFuJ61C"
     },
     {
+      "name": "[185.3ms +/-1ms] ss-46.246.98.155",
+      "type": "ss",
+      "server": "46.246.98.155",
+      "port": 44013,
+      "cipher": "chacha20-ietf-poly1305",
+      "password": "C18xZzLLidINcA02DYVMgH"
+    },
+    {
       "name": "[187.6ms +/-2ms] ss-45.86.229.170",
       "type": "ss",
       "server": "45.86.229.170",
@@ -56,6 +64,14 @@
       "sni": "nl228.freeconnect.link"
     },
     {
+      "name": "[ 66.5ms +/-2ms] 🇺🇸 美国 | USA #2",
+      "type": "ss",
+      "server": "76.9.109.36",
+      "port": 19999,
+      "cipher": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
       "name": "[144.3ms +/-2ms] 🔸39@oneclickvpnkeys",
       "type": "http",
       "server": "nl228.freeconnect.link",
@@ -66,7 +82,7 @@
       "sni": "nl228.freeconnect.link"
     },
     {
-      "name": "[159.1ms +/-2ms] 🔸32@oneclickvpnkeys",
+      "name": "[159.1ms +/-2ms] 🔸42@oneclickvpnkeys",
       "type": "http",
       "server": "fr007.freeconnect.link",
       "port": 9251,
@@ -76,7 +92,7 @@
       "sni": "fr007.freeconnect.link"
     },
     {
-      "name": "[158.3ms +/-4ms] 🔸31@oneclickvpnkeys",
+      "name": "[158.3ms +/-4ms] 🔸71@oneclickvpnkeys",
       "type": "http",
       "server": "fr012.freeconnect.link",
       "port": 9251,
