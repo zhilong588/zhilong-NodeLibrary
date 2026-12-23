@@ -1,6 +1,6 @@
 {
-  "count": 11,
-  "uri_count": 0,
+  "count": 23,
+  "uri_count": 12,
   "proxies": [
     {
       "name": "[246.3ms +/-34ms] vless-2135999792",
@@ -100,9 +100,129 @@
       "password": "freeuser1",
       "tls": true,
       "sni": "fr012.freeconnect.link"
+    },
+    {
+      "name": "[ 38.6ms +/-2ms] 4Sarina-4f2689d2d1",
+      "password": "0c89122e-8757-4e76-bae2-c3b47d581b53",
+      "port": 443,
+      "server": "201.24.203.196",
+      "sni": "ca-adapt.static-s3.org",
+      "type": "hysteria2"
+    },
+    {
+      "name": "[136.4ms +/-6ms] 4FreeIran-7b6caa1020",
+      "password": "0c89122e-8757-4e76-bae2-c3b47d581b53",
+      "port": 8443,
+      "server": "187.54.13.69",
+      "sni": "se02.static-s3.org",
+      "type": "hysteria2"
+    },
+    {
+      "name": "[ 65.4ms +/-1ms] 🇺🇸 美国 | USA 15",
+      "password": "ba8ae6ca-a28d-422d-8887-251c132f6f6d",
+      "port": 10022,
+      "server": "noded13.gykisjdcth.top",
+      "skip-cert-verify": true,
+      "sni": "noded13.gykisjdcth.top",
+      "type": "anytls"
+    },
+    {
+      "name": "[ 68.0ms +/-140ms] 🇺🇸22@exclavevpn",
+      "password": "b1685d32-6be0-4274-9625-323109811173",
+      "port": 10022,
+      "server": "noded16.gykisjdcth.top",
+      "sni": "noded16.gykisjdcth.top",
+      "type": "anytls"
+    },
+    {
+      "name": "[ 93.9ms +/-4ms] 🔸39@oneclickvpnkeys",
+      "password": "freeuser1",
+      "port": 9251,
+      "server": "nl228.freeconnect.link",
+      "tls": true,
+      "type": "http",
+      "username": "freeuser1"
+    },
+    {
+      "name": "[103.3ms +/-9ms] 🔸42@oneclickvpnkeys",
+      "password": "freeuser1",
+      "port": 9251,
+      "server": "fr007.freeconnect.link",
+      "tls": true,
+      "type": "http",
+      "username": "freeuser1"
+    },
+    {
+      "name": "[100.3ms +/-10ms] 🔸71@oneclickvpnkeys",
+      "password": "freeuser1",
+      "port": 9251,
+      "server": "fr012.freeconnect.link",
+      "tls": true,
+      "type": "http",
+      "username": "freeuser1"
+    },
+    {
+      "name": "[213.0ms +/-1ms] 4Sarina-c5389d18c4",
+      "password": "0c89122e-8757-4e76-bae2-c3b47d581b53",
+      "port": 8443,
+      "server": "204.115.18.151",
+      "sni": "hk01.static-s3.org",
+      "type": "hysteria2"
+    },
+    {
+      "name": "[223.9ms +/-1ms] 4Jadi-6301b36fbf",
+      "password": "0c89122e-8757-4e76-bae2-c3b47d581b53",
+      "port": 443,
+      "server": "217.60.149.150",
+      "sni": "in-hy2.static-s3.org",
+      "type": "hysteria2"
+    },
+    {
+      "name": "[216.8ms +/-4ms] 🇭🇰 香港 | HKG",
+      "password": "0324fbc29561",
+      "port": 443,
+      "server": "5641sdds.df6h451rh.xin",
+      "skip-cert-verify": true,
+      "sni": "images.ctfassets.net",
+      "type": "anytls"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
+      "name": "[ 92.9ms +/-1ms] 🇩🇪",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A",
+        "short-id": "eb3f70d5c2adb308",
+        "support-x25519mlkem768": true
+      },
+      "server": "170.62.194.104",
+      "servername": "anytype.io",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e9a26cdb-9557-4575-971b-49ce16f905ac"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
+      "name": "[359.2ms +/-16ms] 🇭🇰 香港2|@ripaojiedian",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM",
+        "short-id": "c6b71ca78e0b8edf",
+        "support-x25519mlkem768": true
+      },
+      "server": "191.223.39.246",
+      "servername": "www.17173.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "6115a219-1b32-4217-bbc3-af026fbac5af"
     }
   ],
   "source_file_count": 1,
-  "automatic_proxy_count": 0,
-  "automatic_uri_count": 0
+  "automatic_proxy_count": 12,
+  "automatic_uri_count": 12
 }

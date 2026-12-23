@@ -1,9 +1,143 @@
 {
+  "proxies": [
+    {
+      "name": "[ 38.6ms +/-2ms] 4Sarina-4f2689d2d1",
+      "password": "0c89122e-8757-4e76-bae2-c3b47d581b53",
+      "port": 443,
+      "server": "201.24.203.196",
+      "sni": "ca-adapt.static-s3.org",
+      "type": "hysteria2"
+    },
+    {
+      "name": "[136.4ms +/-6ms] 4FreeIran-7b6caa1020",
+      "password": "0c89122e-8757-4e76-bae2-c3b47d581b53",
+      "port": 8443,
+      "server": "187.54.13.69",
+      "sni": "se02.static-s3.org",
+      "type": "hysteria2"
+    },
+    {
+      "name": "[ 65.4ms +/-1ms] 🇺🇸 美国 | USA 15",
+      "password": "ba8ae6ca-a28d-422d-8887-251c132f6f6d",
+      "port": 10022,
+      "server": "noded13.gykisjdcth.top",
+      "skip-cert-verify": true,
+      "sni": "noded13.gykisjdcth.top",
+      "type": "anytls"
+    },
+    {
+      "name": "[ 68.0ms +/-140ms] 🇺🇸22@exclavevpn",
+      "password": "b1685d32-6be0-4274-9625-323109811173",
+      "port": 10022,
+      "server": "noded16.gykisjdcth.top",
+      "sni": "noded16.gykisjdcth.top",
+      "type": "anytls"
+    },
+    {
+      "name": "[ 93.9ms +/-4ms] 🔸39@oneclickvpnkeys",
+      "password": "freeuser1",
+      "port": 9251,
+      "server": "nl228.freeconnect.link",
+      "tls": true,
+      "type": "http",
+      "username": "freeuser1"
+    },
+    {
+      "name": "[103.3ms +/-9ms] 🔸42@oneclickvpnkeys",
+      "password": "freeuser1",
+      "port": 9251,
+      "server": "fr007.freeconnect.link",
+      "tls": true,
+      "type": "http",
+      "username": "freeuser1"
+    },
+    {
+      "name": "[100.3ms +/-10ms] 🔸71@oneclickvpnkeys",
+      "password": "freeuser1",
+      "port": 9251,
+      "server": "fr012.freeconnect.link",
+      "tls": true,
+      "type": "http",
+      "username": "freeuser1"
+    },
+    {
+      "name": "[213.0ms +/-1ms] 4Sarina-c5389d18c4",
+      "password": "0c89122e-8757-4e76-bae2-c3b47d581b53",
+      "port": 8443,
+      "server": "204.115.18.151",
+      "sni": "hk01.static-s3.org",
+      "type": "hysteria2"
+    },
+    {
+      "name": "[223.9ms +/-1ms] 4Jadi-6301b36fbf",
+      "password": "0c89122e-8757-4e76-bae2-c3b47d581b53",
+      "port": 443,
+      "server": "217.60.149.150",
+      "sni": "in-hy2.static-s3.org",
+      "type": "hysteria2"
+    },
+    {
+      "name": "[216.8ms +/-4ms] 🇭🇰 香港 | HKG",
+      "password": "0324fbc29561",
+      "port": 443,
+      "server": "5641sdds.df6h451rh.xin",
+      "skip-cert-verify": true,
+      "sni": "images.ctfassets.net",
+      "type": "anytls"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
+      "name": "[ 92.9ms +/-1ms] 🇩🇪",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A",
+        "short-id": "eb3f70d5c2adb308",
+        "support-x25519mlkem768": true
+      },
+      "server": "170.62.194.104",
+      "servername": "anytype.io",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e9a26cdb-9557-4575-971b-49ce16f905ac"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
+      "name": "[359.2ms +/-16ms] 🇭🇰 香港2|@ripaojiedian",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM",
+        "short-id": "c6b71ca78e0b8edf",
+        "support-x25519mlkem768": true
+      },
+      "server": "191.223.39.246",
+      "servername": "www.17173.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "6115a219-1b32-4217-bbc3-af026fbac5af"
+    }
+  ],
   "schema_version": 1,
-  "updated_at_utc": null,
-  "source_updated_at_utc": null,
-  "source_verified_count": 0,
-  "proxies": [],
-  "uris": [],
-  "unsupported_types": []
+  "source_updated_at_utc": "2026-12-23 02:35:00",
+  "source_verified_count": 12,
+  "unsupported_types": [],
+  "updated_at_utc": "2026-12-23T03:15:11Z",
+  "uris": [
+    "hysteria2://0c89122e-8757-4e76-bae2-c3b47d581b53@201.24.203.196:443?sni=ca-adapt.static-s3.org#%5B%2038.6ms%20%2B%2F-2ms%5D%204Sarina-4f2689d2d1",
+    "hysteria2://0c89122e-8757-4e76-bae2-c3b47d581b53@187.54.13.69:8443?sni=se02.static-s3.org#%5B136.4ms%20%2B%2F-6ms%5D%204FreeIran-7b6caa1020",
+    "anytls://ba8ae6ca-a28d-422d-8887-251c132f6f6d@noded13.gykisjdcth.top:10022?sni=noded13.gykisjdcth.top&insecure=1#%5B%2065.4ms%20%2B%2F-1ms%5D%20%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%20%7C%20USA%2015",
+    "anytls://b1685d32-6be0-4274-9625-323109811173@noded16.gykisjdcth.top:10022?sni=noded16.gykisjdcth.top#%5B%2068.0ms%20%2B%2F-140ms%5D%20%F0%9F%87%BA%F0%9F%87%B822%40exclavevpn",
+    "https://freeuser1:freeuser1@nl228.freeconnect.link:9251#%5B%2093.9ms%20%2B%2F-4ms%5D%20%F0%9F%94%B839%40oneclickvpnkeys",
+    "https://freeuser1:freeuser1@fr007.freeconnect.link:9251#%5B103.3ms%20%2B%2F-9ms%5D%20%F0%9F%94%B842%40oneclickvpnkeys",
+    "https://freeuser1:freeuser1@fr012.freeconnect.link:9251#%5B100.3ms%20%2B%2F-10ms%5D%20%F0%9F%94%B871%40oneclickvpnkeys",
+    "hysteria2://0c89122e-8757-4e76-bae2-c3b47d581b53@204.115.18.151:8443?sni=hk01.static-s3.org#%5B213.0ms%20%2B%2F-1ms%5D%204Sarina-c5389d18c4",
+    "hysteria2://0c89122e-8757-4e76-bae2-c3b47d581b53@217.60.149.150:443?sni=in-hy2.static-s3.org#%5B223.9ms%20%2B%2F-1ms%5D%204Jadi-6301b36fbf",
+    "anytls://0324fbc29561@5641sdds.df6h451rh.xin:443?sni=images.ctfassets.net&insecure=1#%5B216.8ms%20%2B%2F-4ms%5D%20%F0%9F%87%AD%F0%9F%87%B0%20%E9%A6%99%E6%B8%AF%20%7C%20HKG",
+    "vless://e9a26cdb-9557-4575-971b-49ce16f905ac@170.62.194.104:443?security=reality&pbk=1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A&sid=eb3f70d5c2adb308&fp=chrome&sni=anytype.io&flow=xtls-rprx-vision&type=tcp#%5B%2092.9ms%20%2B%2F-1ms%5D%20%F0%9F%87%A9%F0%9F%87%AA",
+    "vless://6115a219-1b32-4217-bbc3-af026fbac5af@191.223.39.246:443?security=reality&pbk=pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM&sid=c6b71ca78e0b8edf&fp=chrome&sni=www.17173.com&allowInsecure=1&flow=xtls-rprx-vision&type=tcp#%5B359.2ms%20%2B%2F-16ms%5D%20%F0%9F%87%AD%F0%9F%87%B0%20%E9%A6%99%E6%B8%AF2%7C%40ripaojiedian"
+  ]
 }

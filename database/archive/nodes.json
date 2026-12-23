@@ -1,5 +1,341 @@
 {
+  "nodes": {
+    "0e6df1f6d38a755c18a6dcbfd1a1d66b02f4c9c2de78218edddf52b8075a6368": {
+      "consecutive_failed_days": 0,
+      "daily_status": {
+        "2026-12-23": "pass"
+      },
+      "first_seen": "2026-12-23",
+      "id": "0e6df1f6d38a755c18a6dcbfd1a1d66b02f4c9c2de78218edddf52b8075a6368",
+      "last_china_probe": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_singbox_result": "pass",
+      "last_successful_retest": "2026-12-23",
+      "last_upstream_verified": "2026-12-23",
+      "outbound": {
+        "password": "freeuser1",
+        "server": "fr007.freeconnect.link",
+        "server_port": 9251,
+        "tag": "[103.3ms +/-9ms] 🔸42@oneclickvpnkeys",
+        "tls": {
+          "enabled": true,
+          "insecure": false,
+          "server_name": "fr007.freeconnect.link"
+        },
+        "type": "http",
+        "username": "freeuser1"
+      },
+      "protected": false
+    },
+    "20001e4d356e8605f429363bf9da7d143c06308cc49f97cdbd6ed16f5e41c552": {
+      "consecutive_failed_days": 0,
+      "daily_status": {
+        "2026-12-23": "pass"
+      },
+      "first_seen": "2026-12-23",
+      "id": "20001e4d356e8605f429363bf9da7d143c06308cc49f97cdbd6ed16f5e41c552",
+      "last_china_probe": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_singbox_result": "pass",
+      "last_successful_retest": "2026-12-23",
+      "last_upstream_verified": "2026-12-23",
+      "outbound": {
+        "flow": "xtls-rprx-vision",
+        "server": "191.223.39.246",
+        "server_port": 443,
+        "tag": "[359.2ms +/-16ms] 🇭🇰 香港2|@ripaojiedian",
+        "tls": {
+          "enabled": true,
+          "insecure": true,
+          "reality": {
+            "enabled": true,
+            "public_key": "pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM",
+            "short_id": "c6b71ca78e0b8edf"
+          },
+          "server_name": "www.17173.com",
+          "utls": {
+            "enabled": true,
+            "fingerprint": "chrome"
+          }
+        },
+        "type": "vless",
+        "uuid": "6115a219-1b32-4217-bbc3-af026fbac5af"
+      },
+      "protected": false
+    },
+    "2f10e853610c77c29c1220ae04c674ea561c705f75b8886833c49be48119d41f": {
+      "consecutive_failed_days": 0,
+      "daily_status": {
+        "2026-12-23": "pass"
+      },
+      "first_seen": "2026-12-23",
+      "id": "2f10e853610c77c29c1220ae04c674ea561c705f75b8886833c49be48119d41f",
+      "last_china_probe": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_singbox_result": "pass",
+      "last_successful_retest": "2026-12-23",
+      "last_upstream_verified": "2026-12-23",
+      "outbound": {
+        "password": "ba8ae6ca-a28d-422d-8887-251c132f6f6d",
+        "server": "noded13.gykisjdcth.top",
+        "server_port": 10022,
+        "tag": "[ 65.4ms +/-1ms] 🇺🇸 美国 | USA 15",
+        "tls": {
+          "enabled": true,
+          "insecure": true,
+          "server_name": "noded13.gykisjdcth.top"
+        },
+        "type": "anytls"
+      },
+      "protected": false
+    },
+    "4f572d4169e75c3ae758de9c1b13174723059cca46a8eab7ae9e2a4e2bd8f711": {
+      "consecutive_failed_days": 0,
+      "daily_status": {
+        "2026-12-23": "pass"
+      },
+      "first_seen": "2026-12-23",
+      "id": "4f572d4169e75c3ae758de9c1b13174723059cca46a8eab7ae9e2a4e2bd8f711",
+      "last_china_probe": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_singbox_result": "pass",
+      "last_successful_retest": "2026-12-23",
+      "last_upstream_verified": "2026-12-23",
+      "outbound": {
+        "password": "b1685d32-6be0-4274-9625-323109811173",
+        "server": "noded16.gykisjdcth.top",
+        "server_port": 10022,
+        "tag": "[ 68.0ms +/-140ms] 🇺🇸22@exclavevpn",
+        "tls": {
+          "enabled": true,
+          "insecure": false,
+          "server_name": "noded16.gykisjdcth.top"
+        },
+        "type": "anytls"
+      },
+      "protected": false
+    },
+    "584921040c1689c0e99167eac7a51180901a975b8f0d113216f104ee17f756b7": {
+      "consecutive_failed_days": 0,
+      "daily_status": {
+        "2026-12-23": "pass"
+      },
+      "first_seen": "2026-12-23",
+      "id": "584921040c1689c0e99167eac7a51180901a975b8f0d113216f104ee17f756b7",
+      "last_china_probe": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_singbox_result": "pass",
+      "last_successful_retest": "2026-12-23",
+      "last_upstream_verified": "2026-12-23",
+      "outbound": {
+        "password": "freeuser1",
+        "server": "fr012.freeconnect.link",
+        "server_port": 9251,
+        "tag": "[100.3ms +/-10ms] 🔸71@oneclickvpnkeys",
+        "tls": {
+          "enabled": true,
+          "insecure": false,
+          "server_name": "fr012.freeconnect.link"
+        },
+        "type": "http",
+        "username": "freeuser1"
+      },
+      "protected": false
+    },
+    "5aa50f4646a5432c7d8328efbda6bd11800c1c53922c04435fc4c40a311893c9": {
+      "consecutive_failed_days": 0,
+      "daily_status": {
+        "2026-12-23": "pass"
+      },
+      "first_seen": "2026-12-23",
+      "id": "5aa50f4646a5432c7d8328efbda6bd11800c1c53922c04435fc4c40a311893c9",
+      "last_china_probe": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_singbox_result": "pass",
+      "last_successful_retest": "2026-12-23",
+      "last_upstream_verified": "2026-12-23",
+      "outbound": {
+        "password": "freeuser1",
+        "server": "nl228.freeconnect.link",
+        "server_port": 9251,
+        "tag": "[ 93.9ms +/-4ms] 🔸39@oneclickvpnkeys",
+        "tls": {
+          "enabled": true,
+          "insecure": false,
+          "server_name": "nl228.freeconnect.link"
+        },
+        "type": "http",
+        "username": "freeuser1"
+      },
+      "protected": false
+    },
+    "ae08c7cb0e52e875df59a7578ba490c1d4f03f5fb85e96e12775518f6e57d12a": {
+      "consecutive_failed_days": 0,
+      "daily_status": {
+        "2026-12-23": "pass"
+      },
+      "first_seen": "2026-12-23",
+      "id": "ae08c7cb0e52e875df59a7578ba490c1d4f03f5fb85e96e12775518f6e57d12a",
+      "last_china_probe": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_singbox_result": "pass",
+      "last_successful_retest": "2026-12-23",
+      "last_upstream_verified": "2026-12-23",
+      "outbound": {
+        "flow": "xtls-rprx-vision",
+        "server": "170.62.194.104",
+        "server_port": 443,
+        "tag": "[ 92.9ms +/-1ms] 🇩🇪",
+        "tls": {
+          "enabled": true,
+          "insecure": false,
+          "reality": {
+            "enabled": true,
+            "public_key": "1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A",
+            "short_id": "eb3f70d5c2adb308"
+          },
+          "server_name": "anytype.io",
+          "utls": {
+            "enabled": true,
+            "fingerprint": "chrome"
+          }
+        },
+        "type": "vless",
+        "uuid": "e9a26cdb-9557-4575-971b-49ce16f905ac"
+      },
+      "protected": false
+    },
+    "b8c87a8a2cd400d02a24cd4f9b73cafac999e3c43f6e4eeb240852fe3f57b83c": {
+      "consecutive_failed_days": 0,
+      "daily_status": {
+        "2026-12-23": "pass"
+      },
+      "first_seen": "2026-12-23",
+      "id": "b8c87a8a2cd400d02a24cd4f9b73cafac999e3c43f6e4eeb240852fe3f57b83c",
+      "last_china_probe": "2026-12-23",
+      "last_failed_retest": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_singbox_result": "pass",
+      "last_upstream_verified": "2026-12-23",
+      "outbound": {
+        "password": "0324fbc29561",
+        "server": "5641sdds.df6h451rh.xin",
+        "server_port": 443,
+        "tag": "[216.8ms +/-4ms] 🇭🇰 香港 | HKG",
+        "tls": {
+          "enabled": true,
+          "insecure": true,
+          "server_name": "images.ctfassets.net"
+        },
+        "type": "anytls"
+      },
+      "protected": false
+    },
+    "be84006bdd47a4c431de83a9780f9f27773a4ba962f5d84851d4ef6a19a2da00": {
+      "consecutive_failed_days": 0,
+      "daily_status": {
+        "2026-12-23": "pass"
+      },
+      "first_seen": "2026-12-23",
+      "id": "be84006bdd47a4c431de83a9780f9f27773a4ba962f5d84851d4ef6a19a2da00",
+      "last_china_probe": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_singbox_result": "pass",
+      "last_successful_retest": "2026-12-23",
+      "last_upstream_verified": "2026-12-23",
+      "outbound": {
+        "password": "0c89122e-8757-4e76-bae2-c3b47d581b53",
+        "server": "187.54.13.69",
+        "server_port": 8443,
+        "tag": "[136.4ms +/-6ms] 4FreeIran-7b6caa1020",
+        "tls": {
+          "enabled": true,
+          "insecure": false,
+          "server_name": "se02.static-s3.org"
+        },
+        "type": "hysteria2"
+      },
+      "protected": false
+    },
+    "c083b7444e0ca31280d78481cfc8048b10414b1f991c62e3c5c08e9661726812": {
+      "consecutive_failed_days": 0,
+      "daily_status": {
+        "2026-12-23": "pass"
+      },
+      "first_seen": "2026-12-23",
+      "id": "c083b7444e0ca31280d78481cfc8048b10414b1f991c62e3c5c08e9661726812",
+      "last_china_probe": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_singbox_result": "pass",
+      "last_successful_retest": "2026-12-23",
+      "last_upstream_verified": "2026-12-23",
+      "outbound": {
+        "password": "0c89122e-8757-4e76-bae2-c3b47d581b53",
+        "server": "201.24.203.196",
+        "server_port": 443,
+        "tag": "[ 38.6ms +/-2ms] 4Sarina-4f2689d2d1",
+        "tls": {
+          "enabled": true,
+          "insecure": false,
+          "server_name": "ca-adapt.static-s3.org"
+        },
+        "type": "hysteria2"
+      },
+      "protected": false
+    },
+    "ce3d984a2a42d6fbb396a6d348f57af56b943eb5e8f79c4293ea87f1895e77b7": {
+      "consecutive_failed_days": 0,
+      "daily_status": {
+        "2026-12-23": "pass"
+      },
+      "first_seen": "2026-12-23",
+      "id": "ce3d984a2a42d6fbb396a6d348f57af56b943eb5e8f79c4293ea87f1895e77b7",
+      "last_china_probe": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_singbox_result": "pass",
+      "last_successful_retest": "2026-12-23",
+      "last_upstream_verified": "2026-12-23",
+      "outbound": {
+        "password": "0c89122e-8757-4e76-bae2-c3b47d581b53",
+        "server": "204.115.18.151",
+        "server_port": 8443,
+        "tag": "[213.0ms +/-1ms] 4Sarina-c5389d18c4",
+        "tls": {
+          "enabled": true,
+          "insecure": false,
+          "server_name": "hk01.static-s3.org"
+        },
+        "type": "hysteria2"
+      },
+      "protected": false
+    },
+    "ce451b1c7b54fa6c88ed67f395feec7e082c70e59f2ec66bea20c986ff9d508d": {
+      "consecutive_failed_days": 0,
+      "daily_status": {
+        "2026-12-23": "pass"
+      },
+      "first_seen": "2026-12-23",
+      "id": "ce451b1c7b54fa6c88ed67f395feec7e082c70e59f2ec66bea20c986ff9d508d",
+      "last_china_probe": "2026-12-23",
+      "last_inconclusive_retest": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_singbox_result": "test_one_timeout:15.0s",
+      "last_upstream_verified": "2026-12-23",
+      "outbound": {
+        "password": "0c89122e-8757-4e76-bae2-c3b47d581b53",
+        "server": "217.60.149.150",
+        "server_port": 443,
+        "tag": "[223.9ms +/-1ms] 4Jadi-6301b36fbf",
+        "tls": {
+          "enabled": true,
+          "insecure": false,
+          "server_name": "in-hy2.static-s3.org"
+        },
+        "type": "hysteria2"
+      },
+      "protected": false
+    }
+  },
   "schema_version": 1,
-  "updated_at": null,
-  "nodes": {}
+  "updated_at": "2026-12-23"
 }
