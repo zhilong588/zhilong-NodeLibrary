@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: node-library-lifecycle
+  group: node-library-writes
   cancel-in-progress: false
 jobs:
   sync:
@@ -86,4 +86,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore: sync verified nodes and maintain archive"
+          git pull --rebase origin main
           git push
